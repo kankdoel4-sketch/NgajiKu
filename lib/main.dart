@@ -37,7 +37,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    tts.setLanguage("id-ID");
+    tts.setLanguage('id-ID');
     tts.setSpeechRate(0.5);
     _loadRewardAd();
   }
@@ -106,7 +106,7 @@ class _HomePageState extends State<HomePage> {
                 Navigator.pop(context);
                 _showRewardAd();
               },
-              child: Text('Tonton Iklan 🎬'),
+              child: Text('Tonton Iklan 📺'),
             ),
           ],
         ),
@@ -149,10 +149,10 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             SizedBox(height: 16),
-            _menuCard('Huruf Hijaiyah', 'ا ب ت ث - Belajar huruf + suara', 'ا', Colors.teal, () {
+            _menuCard('Huruf Hijaiyah', 'ا - ي - Belajar huruf + suara', '🅰️', Colors.teal, () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => HijaiyahPage(tts: tts)));
             }),
-            _menuCard('Harakat', 'Fathah, Kasrah, Dhommah', 'َ ِ ُ', Colors.purple, () {
+            _menuCard('Harakat', 'Fathah, Kasrah, Dhommah', '🔤', Colors.purple, () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => HarakatPage(tts: tts)));
             }),
             _menuCard('Doa Harian', 'Doa sebelum tidur, makan, dll', '🤲', Colors.blue, () {
@@ -232,15 +232,15 @@ class HijaiyahPage extends StatelessWidget {
           return InkWell(
             onTap: () async {
               await tts.stop();
-              await tts.speak(huruf[i]['nama']!);
+              await tts.speak(huruf[i]['nama'].toString());
             },
             child: Card(
               color: Colors.teal[50],
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(huruf[i]['huruf']!, style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold)),
-                  Text(huruf[i]['nama']!),
+                  Text(huruf[i]['huruf'].toString(), style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold)),
+                  Text(huruf[i]['nama'].toString()),
                   Text('🔊 Tap untuk suara', style: TextStyle(fontSize: 10, color: Colors.grey)),
                 ],
               ),
@@ -257,12 +257,12 @@ class HarakatPage extends StatelessWidget {
   final FlutterTts tts;
   HarakatPage({required this.tts});
   final List<Map<String, String>> data = [
-    {'tanda': 'بَ', 'nama': 'Fathah - Bunyi A - Ba'},
-    {'tanda': 'بِ', 'nama': 'Kasrah - Bunyi I - Bi'},
-    {'tanda': 'بُ', 'nama': 'Dhommah - Bunyi U - Bu'},
-    {'tanda': 'بَا', 'nama': 'Fathah Panjang - Baa'},
-    {'tanda': 'بِي', 'nama': 'Kasrah Panjang - Bii'},
-    {'tanda': 'بُو', 'nama': 'Dhommah Panjang - Buu'},
+    {'tanda': 'َ', 'nama': 'Fathah - Bunyi A - Ba'},
+    {'tanda': 'ِ', 'nama': 'Kasrah - Bunyi I - Bi'},
+    {'tanda': 'ُ', 'nama': 'Dhommah - Bunyi U - Bu'},
+    {'tanda': 'ً', 'nama': 'Fathah Panjang - Baa'},
+    {'tanda': 'ٍ', 'nama': 'Kasrah Panjang - Bii'},
+    {'tanda': 'ٌ', 'nama': 'Dhommah Panjang - Buu'},
   ];
   @override
   Widget build(BuildContext context) {
@@ -273,9 +273,89 @@ class HarakatPage extends StatelessWidget {
         itemCount: data.length,
         itemBuilder: (_, i) => Card(
           child: ListTile(
-            leading: CircleAvatar(child: Text(data[i]['tanda']!, style: TextStyle(fontSize: 24))),
-            title: Text(data[i]['nama']!),
+            leading: CircleAvatar(child: Text(data[i]['tanda'].toString(), style: TextStyle(fontSize: 24))),
+            title: Text(data[i]['nama'].toString()),
             trailing: Icon(Icons.volume_up),
             onTap: () async {
               await tts.stop();
-              await tts.speak(data[i]['nama
+              await tts.speak(data[i]['nama'].toString());
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ============ HAFALAN - INI YANG TADI HILANG ============
+class HafalanPage extends StatelessWidget {
+  final FlutterTts tts;
+  HafalanPage({required this.tts});
+  final List<Map<String, String>> data = [
+    {'nama': 'Al-Fatihah', 'arab': 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', 'latin': 'Bismillahirrahmanirrahim, Alhamdulillahi rabbil alamin'},
+    {'nama': 'Al-Ikhlas', 'arab': 'قُلْ هُوَ اللَّهُ أَحَدٌ', 'latin': 'Qul huwallahu ahad, Allahus shomad'},
+    {'nama': 'An-Nas', 'arab': 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ', 'latin': 'Qul audzu bi rabbin naas'},
+    {'nama': 'Al-Falaq', 'arab': 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ', 'latin': 'Qul audzu bi rabbil falaq'},
+    {'nama': 'Al-Kautsar', 'arab': 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ', 'latin': 'Inna athoinaakal kautsar'},
+    {'nama': 'An-Nasr', 'arab': 'إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ', 'latin': 'Idza jaa a nasrullahi wal fath'},
+  ];
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Hafalan Surah')),
+      body: ListView.builder(
+        padding: EdgeInsets.all(12),
+        itemCount: data.length,
+        itemBuilder: (_, i) => Card(
+          child: ListTile(
+            leading: CircleAvatar(child: Text('${i + 1}')),
+            title: Text(data[i]['nama'].toString(), style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text(data[i]['latin'].toString()),
+            trailing: Icon(Icons.volume_up, color: Colors.teal),
+            onTap: () async {
+              await tts.stop();
+              await tts.speak(data[i]['latin'].toString());
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ============ DOA - INI YANG TADI HILANG ============
+class DoaPage extends StatelessWidget {
+  final FlutterTts tts;
+  DoaPage({required this.tts});
+  final List<Map<String, String>> data = [
+    {'nama': 'Doa Sebelum Tidur', 'latin': 'Bismika Allahumma ahya wa bismika amuut'},
+    {'nama': 'Doa Bangun Tidur', 'latin': 'Alhamdulillahil ladzi ahyana bada ma amatana'},
+    {'nama': 'Doa Sebelum Makan', 'latin': 'Allahumma barik lana fiima rozaqtana waqina adzaban naar'},
+    {'nama': 'Doa Sesudah Makan', 'latin': 'Alhamdulillahil ladzi athamana wa saqona'},
+    {'nama': 'Doa Masuk Kamar Mandi', 'latin': 'Allahumma inni audzubika minal khubutsi wal khobaaits'},
+    {'nama': 'Doa Keluar Kamar Mandi', 'latin': 'Ghufronaka, Alhamdulillahil ladzi adzhaba anil adza'},
+    {'nama': 'Doa Kedua Orang Tua', 'latin': 'Rabbighfirli waliwalidayya warhamhuma kama rabbayani shoghiro'},
+  ];
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Doa Harian')),
+      body: ListView.builder(
+        padding: EdgeInsets.all(12),
+        itemCount: data.length,
+        itemBuilder: (_, i) => Card(
+          child: ListTile(
+            leading: CircleAvatar(backgroundColor: Colors.blue, child: Text('🤲')),
+            title: Text(data[i]['nama'].toString(), style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text(data[i]['latin'].toString()),
+            trailing: Icon(Icons.volume_up, color: Colors.blue),
+            onTap: () async {
+              await tts.stop();
+              await tts.speak(data[i]['latin'].toString());
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
