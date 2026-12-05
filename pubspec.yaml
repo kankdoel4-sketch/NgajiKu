@@ -1,0 +1,13 @@
+name: ngaji_ku
+description: Belajar Ngaji Anak - Hijaiyah, Doa & Hafalan
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_tts: ^4.0.2
+  google_mobile_ads: ^5.0.0
+flutter:
+  uses-material-design: true
